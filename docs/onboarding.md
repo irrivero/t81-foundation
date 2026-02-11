@@ -58,6 +58,14 @@ scripts/run-canonical-runtime-demo.sh
 Use `t81-foundation/examples` as reference and research demos; contract
 promotion evidence should use the `t81-examples` runtime bundle.
 
+### Canonical Path Expectations
+
+The repository enforces strict path expectations for critical scripts and resources:
+
+- **`scripts/run-canonical-runtime-demo.sh`** — This script **MUST** exist and be executable. It is verified by CI on every PR to ensure the canonical runtime demo path remains available and functional. If you modify or relocate this script, update the CI check in `.github/workflows/ci.yml` accordingly.
+- All canonical scripts in `scripts/` should maintain executable permissions (`chmod +x`) to ensure reproducibility across platforms.
+- When adding new canonical paths or scripts, document them in this section and add corresponding CI verification steps.
+
 ## 4. CLI Cheat Sheet
 
 The primary entrypoint is the `t81` binary built under `build/`.

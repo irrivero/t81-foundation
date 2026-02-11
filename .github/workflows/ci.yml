@@ -59,6 +59,20 @@ jobs:
           done
           echo "All required directories present." 2>&1 | tee -a .github/logs/spec-and-docs.log
 
+      - name: Verify canonical runtime demo script
+        run: |
+          set -euo pipefail
+          script_path="scripts/run-canonical-runtime-demo.sh"
+          if [ ! -f "$script_path" ]; then
+            echo "::error::Canonical runtime demo script not found: $script_path"
+            exit 1
+          fi
+          if [ ! -x "$script_path" ]; then
+            echo "::error::Canonical runtime demo script is not executable: $script_path"
+            exit 1
+          fi
+          echo "Canonical runtime demo script verified: $script_path is present and executable." 2>&1 | tee -a .github/logs/spec-and-docs.log
+
       - name: Verify ARCHITECTURE.md target table matches CMake
         run: python3 scripts/ci/check_architecture_targets.py 2>&1 | tee -a .github/logs/spec-and-docs.log
 
